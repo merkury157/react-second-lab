@@ -1,9 +1,16 @@
+import { Box } from "@mui/material";
 import Card from "../Card/Card";
-import "./CardList.css";
 
 function CardList({ cards }) {
   return (
-    <div className="card-list">
+    <Box
+      sx={{
+        display: "flex",
+        flexWrap: "wrap",
+        justifyContent: "center",
+        gap: 3
+      }}
+    >
       {cards.map((card) => (
         <Card
           key={card.id}
@@ -12,7 +19,7 @@ function CardList({ cards }) {
           image={card.image}
         />
       ))}
-    </div>
+    </Box>
   );
 }
 
